@@ -40,3 +40,7 @@ python -m pytest
 ## Datos personales
 
 Este repositorio no contiene datos reales: los nombres y documentos de las pruebas son inventados. Al usar la aplicación, los datos y las claves quedan en la carpeta `datos` del servidor, que `.gitignore` excluye. No la subas a ningún repositorio.
+
+## Derechos de autor
+
+Copyright © 2026 Diego Bautista Pulido. Todos los derechos reservados. El código se publica solo para consulta: no se permite usarlo, copiarlo, modificarlo ni distribuirlo sin autorización escrita. El nombre y el logo HumanXperience tampoco se pueden usar. Las librerías de terceros conservan sus propias licencias. El texto completo está en [LICENSE](LICENSE).
