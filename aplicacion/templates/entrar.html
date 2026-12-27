@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% from 'macros.html' import ico, logo %}{% block titulo %}Entrar{% endblock %}
+{% block cuerpo %}<aside class="oferta" id="oferta" hidden>{{ ico('descargar') }}<div><strong>Instala la aplicación en este dispositivo</strong><small>Tendrás un icono propio y se abrirá en su propia ventana.</small></div><button type="button" id="oferta-si">Instalar</button><button type="button" class="plano" id="oferta-no">Ahora no</button></aside>
+<section class="ingreso">{{ logo('gira') }}<h1>Talento Humano</h1><p class="sub">Inicia sesión para continuar</p>
+<form method="post" action="{{ url_for('entrar') }}"><input type="hidden" name="csrf" value="{{ csrf() }}">
+<div class="campos"><label><span>Usuario</span><input name="usuario" autocomplete="username" autocapitalize="none" required autofocus></label>
+<label><span>Clave</span><input name="clave" type="password" autocomplete="current-password" required><button type="button" data-ojo aria-label="Mostrar la clave" aria-pressed="false">{{ ico('ojo') }}</button></label></div>
+<button class="pildora">Entrar</button></form>
+<p class="nota">Si olvidaste la clave, pide una temporal al Administrador.</p></section>{% endblock %}

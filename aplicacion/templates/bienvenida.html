@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% from 'macros.html' import ico, logo %}{% block titulo %}Bienvenida{% endblock %}
+{% block cuerpo %}<section class="bienvenida sube">{{ logo('gira') }}<h1>Te damos la bienvenida a Talento Humano</h1>
+<ul class="puntos">{% for i, t, d in [('candidatos','Selección de personal','Vacantes, candidatos y entrevistas en un solo lugar.'),('calendario','Compromisos al día','Alertas antes de que venza cada documento.'),('indicadores','Resultados claros','Oportunidad, cumplimiento y rotación siempre a la vista.')] %}<li>{{ ico(i) }}<b>{{ t }}</b><span>{{ d }}</span></li>{% endfor %}</ul>
+<a class="boton pildora" href="{{ url_for('entrar', sigue=1) }}">Continuar</a></section>{% endblock %}

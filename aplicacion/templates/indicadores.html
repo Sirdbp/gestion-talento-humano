@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block titulo %}Indicadores{% endblock %}
+{% block cuerpo %}<div class="cabeza"><h1>Indicadores de selección, {{ d.periodo }}</h1><form class="linea"><label>Año<select name="anio" data-enviar>{% for a in anios %}<option {{ 'selected' if a == anio }}>{{ a }}</option>{% endfor %}</select></label>{% for k, t, v in [('desde','Desde',desde),('hasta','Hasta',hasta)] %}<label>{{ t }}<select name="{{ k }}" data-enviar>{% for m in C.MESES %}<option value="{{ loop.index }}" {{ 'selected' if loop.index == v }}>{{ m }}</option>{% endfor %}</select></label>{% endfor %}</form></div>
+<p><a class="boton" href="{{ url_for('informes', anio=anio, desde=desde, hasta=hasta) }}">Solicitar informe de este periodo</a></p>
+{% include '_gerencial.html' %}{% endblock %}

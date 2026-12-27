@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block titulo %}Mi correo{% endblock %}
+{% block cuerpo %}<section class="angosto panel"><h1>Registra tu correo</h1><p>Escribe tu correo institucional para continuar. {% if g.usuario.rol == 'analista' %}Desde él saldrán los avisos de compromisos, y allí los recibirás.{% elif g.usuario.rol == 'jefe' %}Allí recibirás los avisos de compromisos.{% endif %}</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><label>Correo institucional<input name="correo" type="email" autocomplete="email" required></label><button>Guardar correo</button></form></section>{% endblock %}

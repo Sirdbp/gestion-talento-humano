@@ -1,0 +1,39 @@
+{% from 'macros.html' import ico %}{% set adm = modulo() == 'admin' %}<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="{{ '#f4f5f6' if g.usuario else '#ffffff' }}"><link rel="manifest" href="{{ url_for('manifiesto') }}">
+<link rel="icon" href="{{ url_for('static', filename='iconos/icono-192.png') }}"><link rel="apple-touch-icon" href="{{ url_for('static', filename='iconos/icono-apple-180.png') }}">
+<meta name="apple-mobile-web-app-title" content="Talento Humano">
+<title>{% block titulo %}Inicio{% endblock %} · {{ 'Administración' if adm else 'Selección de personal' }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilo.css', v=16) }}">
+<script src="{{ url_for('static', filename='app.js', v=16) }}" defer></script>
+</head>
+{% macro enlace(e, t, i, incl=[]) %}<a href="{{ url_for(e) }}" {{ 'aria-current=page' if request.endpoint == e or request.endpoint in incl }}>{{ ico(i) }}{{ t }}</a>{% endmacro %}
+<body data-csrf="{{ csrf() }}" class="{{ 'admin' if adm }} {{ '' if g.usuario else 'acceso' }}">
+{% if g.usuario %}
+<aside class="lateral" id="lateral">
+  <a class="marca" href="{{ url_for('inicio') }}"><img src="{{ url_for('static', filename='logo-corto.svg', v=16) }}" alt="Talento Humano"><span>Talento Humano<small>{{ 'Administración' if adm else 'Selección de personal' }}</small></span></a>
+  {% if g.usuario.correo and not g.usuario.cambiar_clave %}
+  {% if puede('administrar') and not solo_administra() %}<div class="modulos" role="group" aria-label="Módulo"><a href="{{ url_for('inicio') }}" {{ 'aria-current=true' if not adm }}>Selección</a><a href="{{ url_for('administracion') }}" {{ 'aria-current=true' if adm }}>Administración</a></div>{% endif %}
+  <nav aria-label="Principal">
+  {% if adm %}{{ enlace('administracion','Resumen','admin') }}{{ enlace('usuarios','Usuarios','usuarios') }}{% if puede('rutinas') %}{{ enlace('rutinas','Rutinas','rutinas') }}{% endif %}{% if puede('auditar') %}{{ enlace('auditoria','Auditoría','auditoria') }}{% endif %}{% if puede('seguridad') %}{{ enlace('avisos_correo','Avisos','calendario') }}{% endif %}{{ enlace('dispositivos','Dispositivos','dispositivos') }}
+  {% else %}{{ enlace('inicio','Inicio','inicio') }}{% if puede('listas') %}{{ enlace('vacantes','Vacantes','vacantes',['vacante']) }}{{ enlace('candidatos','Candidatos','candidatos',['candidato']) }}{{ enlace('personal','Compromisos','personal',['persona','requisito']) }}{% endif %}
+  <p>Resultados</p>{{ enlace('informes','Informes','informes',['informe']) }}{% if puede('informe_gerencial') %}{{ enlace('indicadores','Indicadores','indicadores') }}{% endif %}
+  {% if puede('importar') and puede('listas') %}<p>Datos</p>{{ enlace('importar','Importar Excel','importar',['revisar','avisos']) }}{% endif %}{% endif %}
+  </nav>{% endif %}
+  <a class="instalar-aqui" href="{{ url_for('instalar') }}" data-instalar>{{ ico('descargar') }}Instalar en este dispositivo</a>
+</aside><div class="velo" data-menu></div>
+<header class="superior">
+  <button type="button" class="abrir" data-menu aria-controls="lateral" aria-expanded="false" aria-label="Abrir o cerrar el menú">{{ ico('menu') }}</button>
+  {% if g.usuario.correo and not g.usuario.cambiar_clave %}{% if adm %}<span class="donde">Módulo de administración</span>{% else %}<form class="buscador" role="search" action="{{ url_for('buscar') }}">{{ ico('buscar') }}<input name="q" type="search" placeholder="Buscar persona, documento o cargo" aria-label="Buscar persona, documento o cargo" value="{{ q if request.endpoint == 'buscar' }}"></form>{% endif %}{% endif %}
+  <div class="sesion"><a href="{{ url_for('mi_clave') }}" title="Cambiar mi clave"><span class="inicial" aria-hidden="true">{{ g.usuario.nombre[:1]|upper }}</span><span class="quien">{{ g.usuario.nombre }}{% if g.usuario.nombre != ROLES[g.usuario.rol] %}<small>{{ ROLES[g.usuario.rol] }}</small>{% endif %}</span></a>
+    <form method="post" action="{{ url_for('salir') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="salir">{{ ico('salir') }}<span>Salir</span></button></form></div>
+</header>
+{% endif %}
+<main>
+{% block previo %}{% endblock %}
+{% for tipo, m in get_flashed_messages(with_categories=true) %}<p class="aviso {{ tipo }}" role="status">{{ m }}</p>{% endfor %}
+{% block cuerpo %}{% endblock %}
+</main><p id="mensaje" role="status" hidden></p>
+</body></html>

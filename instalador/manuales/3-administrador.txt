@@ -1,0 +1,51 @@
+## Qué hace el Administrador
+Maneja las cuentas del equipo de trabajo y ayuda a conectar dispositivos. El **Coordinador** tiene este mismo alcance dentro del módulo de Administración.
+| Puedes | No puedes |
+| Crear, modificar y eliminar cuentas de Coordinador, Gerente y Analistas | Tocar cuentas de Administrador o Superadministrador |
+| Generar claves temporales para esas cuentas | Cambiar la clave de los PDF, los correos o los respaldos |
+| Ver el código QR para conectar dispositivos | Ver rutinas y auditoría |
+La cuenta de Administrador no ve candidatos, expedientes ni informes. El Coordinador sí los ve, en el módulo de Selección.
+### Entrar la primera vez
++ Abre la dirección de la aplicación y pulsa «Continuar» en la bienvenida.
++ Escribe tu usuario y la clave temporal que te entregaron.
++ Elige una clave propia de 10 caracteres o más. No uses tu usuario ni secuencias.
+@admin-inicio|Lo que ve un Administrador al entrar.
+> Si eres Coordinador, pulsa «Administración» en la parte de arriba del menú para cambiar de módulo.
+## Crear una cuenta
++ Abre **Usuarios** y pulsa «Crear usuario».
++ Escribe el nombre completo, el usuario para entrar (3 letras o más, sin espacios) y el correo institucional.
++ Elige el perfil y pulsa «Crear y generar clave temporal».
++ Anota la clave y entrégala en persona. Se muestra una sola vez.
+@admin-usuarios|Usuarios, vista del Administrador. Las cuentas de administración aparecen sin opciones.
+### Qué perfil elegir
+| Perfil | Para quién |
+| Coordinador de Recursos Humanos | Crea vacantes, autoriza prórrogas, consulta todo, crea informes gerenciales y maneja estas cuentas. |
+| Gerente de Talento Humano | Consulta indicadores y crea informes gerenciales. |
+| Analista | Registra candidatos, lleva los expedientes y los compromisos. |
+! El Coordinador ve los datos personales y puede crear cuentas. Da ese perfil solo a quien corresponda.
+## Modificar o desactivar una cuenta
++ En **Usuarios**, busca la cuenta.
++ Cambia el nombre, el usuario, el correo o el perfil, y pulsa «Guardar».
+- **Ausencia temporal:** quita la marca «Cuenta activa» y guarda. Al volver, márcala de nuevo.
+- **Cambio de perfil de un Analista:** si tiene personas a cargo, primero pásalas a otro Analista en Compromisos.
+- **El correo importa:** a ese correo llegan los avisos de compromisos.
+### Alguien olvidó su clave
+Pulsa «Generar clave temporal», anótala y entrégala en persona. Si la cuenta se bloqueó por varios intentos fallidos, también queda desbloqueada.
+## =Eliminar una cuenta
++ Abre «Eliminar esta cuenta».
++ Si la persona es Analista y tiene personas a cargo, elige quién sigue con ellas.
++ Escribe **tu** clave de ingreso y pulsa «Eliminar cuenta».
+@eliminar|Al eliminar un Analista se elige quién sigue con sus personas.
+! No se puede deshacer. El historial y los archivos que subió se conservan. No puedes eliminar tu propia cuenta.
+## =Conectar un dispositivo
++ Abre **Dispositivos**. Aparece un código QR y, debajo, su dirección.
++ La persona abre el código con la cámara de su celular, conectado a la red de la empresa. En un computador escribe la dirección.
++ Sigue la guía: descargar el certificado, activarlo y abrir la aplicación.
++ Compara la huella del certificado con la que muestra tu pantalla.
+@dispositivos|Código QR y huella del certificado.
+## ~Preguntas frecuentes
+| Pregunta | Respuesta |
+| ¿Por qué no veo Avisos, Rutinas ni Auditoría? | Son del Superadministrador. |
+| «Ese usuario ya existe» | Elige otro nombre de usuario. |
+| «Ya hay una cuenta con ese nombre» | Agrega el segundo apellido, para poder distinguirlas. |
+| Perdí mi clave | Pide una temporal a un Superadministrador. |

@@ -1,0 +1,36 @@
+# Datos de trabajo: contienen información personal y claves. Nunca se suben.
+datos/
+respaldos/
+traslado/
+certificado/
+*.db
+*.db-*
+*.sqlite*
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.zip
+*.talento
+*.crt
+*.key
+*.pem
+*.pfx
+.env*
+clave*.txt
+
+# Python
+entorno/
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Construcción del instalador
+instalador/carga/
+instalador/armado.nsi
+instalador/borrar.nsh
+instalador/manuales/img/
+instalador/manuales/pdf/
+instalador/manuales/*.html
+*.exe
+*.whl

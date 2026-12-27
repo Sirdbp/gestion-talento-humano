@@ -1,0 +1,100 @@
+## Antes de empezar
+Un solo computador hace de **servidor**: guarda los datos y tiene que estar encendido. Las demás personas entran con el navegador de su computador, tableta o celular, sin instalar programas.
+### Qué necesitas
+[] Un computador con Windows 10 u 11 de 64 bits que quede en la empresa, conectado a la corriente y a la red.
+[] Una cuenta de administrador de ese Windows.
+[] El archivo `Instalar-Talento-Humano.exe`. Trae todo y no usa internet.
+[] Una memoria USB, si vas a pasar los datos del equipo actual.
+[] Quien administra la red, para dejar fija la dirección IP del servidor.
+### Prepara el servidor
++ Pide que la **dirección IP quede fija** (reserva en el router). Si cambia, los celulares dejan de encontrar la aplicación y hay que repetir los certificados.
++ En Windows, abre Configuración > Red e Internet, entra a la red conectada y márcala como **Red privada**. Con la red en «Pública», los demás equipos no podrán entrar.
++ En Configuración > Sistema > Inicio y apagado (o Energía), elige que el equipo **nunca se suspenda** con corriente. Si es un portátil, que tampoco se suspenda al cerrar la tapa.
++ Pon una clave a la sesión de Windows y activa BitLocker si está disponible. En ese disco habrá datos personales.
+## =Instalar la aplicación
++ Copia `Instalar-Talento-Humano.exe` al servidor y ábrelo. Acepta el permiso de administrador.
++ Si Windows muestra «Windows protegió su PC», pulsa «Más información» y «Ejecutar de todas formas». El aviso aparece porque el instalador no tiene firma comercial. Hazlo solo con el archivo que te entregaron, nunca con una copia de otro origen.
++ Deja la carpeta propuesta, `C:\TalentoHumano`, o elige una carpeta nueva.
+@@w-carpeta|Carpeta de instalación.&&w-opciones|Accesos y arranque automático.
++ Deja marcadas las opciones y pulsa «Instalar».
++ Se abre una ventana negra con las **claves temporales** de las cinco cuentas iniciales. Anótalas antes de cerrarla: no se guardan en ningún archivo. Si vas a pasar los datos del equipo actual, no las necesitarás.
++ Pulsa una tecla para cerrar esa ventana y termina la instalación.
+> En el menú Inicio queda la carpeta **Talento Humano** con todos los accesos que usa este manual.
+### Los dos accesos de cada día
+- **Servidor de Talento Humano** enciende la aplicación. Abre una ventana negra que debe quedar abierta. Puedes minimizarla.
+- **Entrar a Talento Humano** abre la aplicación en el navegador del servidor.
+! Si cierras la ventana negra, nadie puede entrar y no salen avisos ni respaldos automáticos.
+## =Pasar los datos del equipo actual
+Hazlo el día del cambio, cuando nadie esté trabajando. Pasan las cuentas con sus claves, vacantes, candidatos, expedientes, compromisos con sus plazos, archivos, informes, la clave de los PDF y la conexión de correo. Los certificados no pasan: cada servidor crea los suyos.
+### En el equipo actual
+La aplicación de ese equipo debe ser la versión 16 o posterior.
++ Desactiva las cuentas de prueba, si hay alguna, en Administración > Usuarios.
++ Avisa al equipo y cierra la ventana negra del servidor.
++ Abre «Llevar los datos a otro servidor» en el menú Inicio, o `llevar-datos.bat` en la carpeta de la aplicación. Responde S.
++ Anota en papel la **clave del traslado** y las cantidades que aparecen.
++ Copia en la memoria USB el archivo que termina en `.talento`. Está en la carpeta `traslado`.
+! El archivo va cifrado, pero no lo envíes por correo ni por chat, y no guardes la clave junto a él.
+Desde ese momento la aplicación ya no se abre en el equipo actual. Así no quedan dos servidores con datos distintos.
+### En el servidor nuevo
++ Con la ventana negra cerrada, abre «Recibir los datos de otro servidor» en el menú Inicio.
++ Arrastra el archivo `.talento` a la ventana y presiona Enter. Escribe la clave del traslado y presiona Enter.
++ **Compara las cantidades** con las que anotaste. Deben ser iguales.
++ Abre «Servidor de Talento Humano» y luego «Entrar a Talento Humano». Entra con tu usuario y tu clave de siempre.
++ Revisa una vacante, un candidato, un expediente con archivo y la lista de compromisos.
+### Después de comprobar
+- Borra el archivo `.talento` de la memoria USB y de los dos equipos.
+- Conserva el equipo anterior apagado unos días. Cuando estés seguro, borra allí la carpeta `datos` y la carpeta `respaldos`.
+### Si algo sale mal
+Vuelve al equipo anterior, borra el archivo `datos\trasladado.txt` y abre su servidor como siempre. No se pierde nada. Antes de reintentar, no trabajes en los dos equipos a la vez.
+## Permitir que entren otros equipos
+Al principio la aplicación solo atiende al propio servidor. Este paso crea el certificado que cifra la conexión y abre el firewall para la red de la empresa.
++ En el servidor, menú Inicio > Talento Humano > **Permitir otros equipos**. Acepta el permiso de administrador.
++ Cuando diga «Listo», cierra la ventana negra del servidor y vuelve a abrirla con «Servidor de Talento Humano».
++ La ventana muestra las direcciones para los navegadores, por ejemplo `https://SERVIDOR:8080`. Anota la que lleva el nombre del equipo.
+> Se abren los puertos 8080 (la aplicación, cifrada) y 8081 (solo la guía de instalación). Solo aceptan equipos de la misma red local. Si la empresa separa la red en segmentos, por ejemplo una wifi aparte, el área de sistemas debe permitir el paso.
+! No publiques estos puertos en internet ni los abras en el router. Para entrar desde otra sede, usa la VPN de la sección 6.
+## Conectar cada computador, tableta o celular
+Se hace una sola vez en cada dispositivo, conectado a la red de la empresa.
++ En el servidor, entra con `administrador` y abre **Administración > Dispositivos**. Aparece un código QR.
++ En el celular, abre el QR con la cámara. En un computador, escribe la dirección que aparece debajo del código.
++ Sigue la guía en ese dispositivo: descargar el certificado, activarlo y abrir la aplicación.
++ Antes de instalar el certificado, abre «Comprobar que es el auténtico» y compara la huella con la de la pantalla Dispositivos.
++ Para dejarla con su icono, usa «Instalar en este dispositivo», al final del menú.
+@dispositivos|Administración > Dispositivos, con el código QR y la huella del certificado.
+@@guia|La guía que se abre en cada dispositivo.&&cel-inicio|La aplicación en el celular.
+> El certificado vence a los 800 días. También hay que crear uno nuevo si cambia el nombre o la dirección IP del servidor: repite las secciones 4 y 5.
+## Entrar desde otra sede con VPN
+La VPN NetBird deja que el Gerente entre desde otra sede sin abrir la aplicación a internet. Su plan gratuito admite hasta 5 usuarios.
++ En el servidor nuevo, instala NetBird desde https://netbird.io, inicia sesión con la cuenta de la empresa y pulsa «Connect». El servidor nuevo recibe una dirección propia, distinta de la del equipo anterior.
++ En la consola de NetBird, en **Access Control > Policies**, borra la regla «Default», que permite todo entre todos. Crea una sola regla: del grupo del Gerente al grupo del servidor, protocolo **TCP, puerto 8443**.
++ En **Peers**, abre el servidor y apaga «Session Expiration». Si queda encendida, la conexión se corta cada cierto tiempo. Quita también el equipo anterior y los que no reconozcas.
++ En el servidor, menú Inicio > Talento Humano > **Permitir acceso por VPN**. Al terminar muestra la dirección para el Gerente, que empieza por `https://100.` y termina en `:8443`.
++ Cierra y vuelve a abrir «Servidor de Talento Humano».
++ Entrega al Gerente el archivo `datos\certificado\instalar-para-la-vpn.crt`. Lo abre y lo instala en «Entidades de certificación raíz de confianza».
++ El Gerente instala NetBird en su equipo, se conecta y abre la dirección en su navegador.
+## Comprobación final
+[] La ventana «Servidor de Talento Humano» está abierta y vuelve a abrirse al reiniciar e iniciar sesión en Windows.
+[] Las cantidades coinciden con las del equipo anterior.
+[] El Superadministrador, el Administrador, el Coordinador, el Gerente y los Analistas pueden entrar.
+[] Un computador y un celular de la red entran sin advertencias de seguridad.
+[] El Gerente entra por la VPN, si la usa.
+[] En Administración > Resumen, «Hacer copia ahora» termina bien.
+[] Hay una rutina de respaldo programada. Está en el manual del Superadministrador.
+[] La conexión con Outlook envía el correo de prueba, cuando sistemas la autorice.
+[] La aplicación ya no se abre en el equipo anterior y el archivo del traslado está borrado.
+## Actualizar o desinstalar
+### Actualizar a una versión nueva
++ Avisa al equipo y cierra la ventana negra del servidor.
++ Abre el instalador nuevo. Encuentra la carpeta anterior, guarda un respaldo y conserva los datos.
++ Abre «Servidor de Talento Humano». La actualización no cambia certificados ni claves.
+### Desinstalar
+En Configuración > Aplicaciones, busca «Talento Humano» y desinstala. Los datos y los respaldos **no se borran**: siguen en la carpeta de instalación hasta que los elimines a mano. El certificado queda en el almacén de Windows y NetBird se desinstala aparte.
+## ~Problemas frecuentes
+| Qué pasa | Qué hacer |
+| «La aplicación ya está abierta en otra ventana» | No es un error. Busca la ventana negra minimizada y usa «Entrar a Talento Humano». |
+| Otro equipo dice «No se puede acceder a este sitio» | Comprueba que la ventana negra esté abierta, que la dirección empiece por `https://`, que los dos equipos estén en la misma red y que la red del servidor sea «Privada». |
+| El navegador advierte que la conexión no es segura | Falta instalar el certificado en ese dispositivo, o se creó uno nuevo. Repite la sección 5. |
+| Funciona por el nombre pero no por la IP, o al revés | La IP cambió. Déjala fija y repite las secciones 4 y 5. |
+| El Gerente no entra por la VPN | Los dos equipos deben decir «Connected» en NetBird, y la dirección debe llevar `https://` y `:8443`. |
+| Se perdió la clave del Superadministrador | En el servidor, menú Inicio > Talento Humano > «Recuperar una clave». Presiona Enter para la cuenta `administrador`. |
+| Falla «Permitir otros equipos» | Ábrelo desde el menú Inicio y acepta el permiso de administrador. Si vuelve a fallar, guarda una foto del mensaje. |

@@ -1,0 +1,85 @@
+## Qué hace el Superadministrador
+Cuida la aplicación: cuentas, claves, correos, respaldos y auditoría. No ve candidatos, expedientes ni informes. La cuenta inicial se llama `administrador`.
+| Tarea | Superadministrador | Administrador y Coordinador |
+| Cuentas de Coordinador, Gerente y Analistas | Sí | Sí |
+| Cuentas de Administrador y Superadministrador | Sí | No |
+| Clave de los PDF, correos y respaldos | Sí | No |
+| Rutinas y auditoría | Sí | No |
+| Dispositivos y código QR | Sí | Sí |
+### Entrar
++ Abre la dirección de la aplicación o «Entrar a Talento Humano» en el servidor.
++ Escribe tu usuario y tu clave. La primera vez, la aplicación pide cambiar la clave temporal y registrar tu correo.
+@resumen|Resumen de Administración.
+> Crea una segunda cuenta de Superadministrador para otra persona de confianza. Así la empresa no depende de una sola clave.
+## Crear, modificar y eliminar cuentas
+Todo está en **Administración > Usuarios**. Cada persona debe tener su propia cuenta: la auditoría registra lo que hace cada una.
+### Crear
++ Abre «Crear usuario» y escribe el nombre, el usuario para entrar y el correo institucional.
++ Elige el perfil y pulsa «Crear y generar clave temporal».
+@crear|Crear una cuenta.
++ Anota la clave temporal y entrégala en persona. Se muestra una sola vez y la persona la cambia al entrar.
+@clave|La clave temporal aparece una sola vez.
+### Modificar
+Cambia el nombre, el usuario, el correo o el perfil y pulsa «Guardar». Para dejar de dar acceso por un tiempo, quita la marca «Cuenta activa».
+### Si alguien olvidó su clave
+Pulsa «Generar clave temporal» en su cuenta. Su clave anterior deja de servir y se cierra su sesión.
+### Eliminar
++ En la cuenta, abre «Eliminar esta cuenta».
++ Si es de un Analista con personas a cargo, elige quién sigue con ellas.
++ Escribe **tu** clave y confirma. No se puede deshacer.
+@eliminar|Eliminar la cuenta de un Analista con personas a cargo.
+> El historial y los archivos que subió la persona se conservan. Nadie puede eliminar su propia cuenta, así que siempre queda un Superadministrador.
+## =Clave de los informes en PDF
+Los informes se abren y se imprimen sin clave. Para copiar o editar su contenido se pide esta clave.
++ En Administración > Resumen, baja hasta «Clave de protección de los PDF».
++ Escribe la clave nueva dos veces, y tu clave de ingreso. Pulsa «Guardar clave».
+@clavepdf|Clave de protección de los PDF.
+> Vale para los PDF que se descarguen después. Es una protección disuasiva: algunos programas la ignoran, y nadie puede impedir una foto de la pantalla.
+## Avisos por correo desde Outlook
+Cada día a las 6:00 a. m. la aplicación revisa los compromisos. Avisa cuando faltan 15 días, cuando faltan 8 y el día en que se cumple el plazo. El correo sale del buzón del Analista responsable y les llega a esa persona y al Coordinador. No le llega al empleado.
+### Lo que debe hacer sistemas
+El archivo `LEEME.md`, en la carpeta de la aplicación, trae los pasos exactos en «Avisos por correo desde Outlook». Al terminar, sistemas te entrega **tres datos**: Id. de directorio, Id. de aplicación y secreto. Pide también la fecha en que caduca el secreto.
+### Conectar
++ En Usuarios, comprueba que cada Analista tenga su correo institucional.
++ Abre **Administración > Avisos** y escribe los tres datos en «Conexión con Outlook».
++ Marca «Enviar los avisos automáticamente» y «Enviar ahora un correo de prueba a cada analista». Pulsa «Guardar».
++ Comprueba que cada Analista haya recibido la prueba.
+@outlook|Conexión con Outlook.
+! No envíes el secreto por chat ni por correo. Escríbelo directamente en esta pantalla. Cuando caduque, los avisos dejarán de salir hasta que escribas uno nuevo.
+### Comprobar
+- «Avisos registrados», en la misma página, muestra cuántos hubo y cuántos salieron por correo.
+- En Rutinas, «Revisar plazos de compromisos» muestra el resultado del último envío. Si falla, se reintenta cada 30 minutos durante tres días.
+- Las personas sin Analista responsable generan un aviso para todos los Analistas. Pide al Coordinador que las asigne en Compromisos.
+«Prueba con una cuenta de Google» envía un solo correo de ensayo a la dirección que escribas. No reemplaza la conexión con Outlook.
+## Respaldos
+Un respaldo guarda la base de datos y los archivos. Contiene datos personales y no va cifrado.
+### Programarlo
++ Abre **Administración > Rutinas**. Elige «Hacer copia de respaldo» y «Diaria», y pulsa «Crear rutina».
++ Una vez por semana, copia el respaldo más reciente a un disco externo o a otro equipo protegido. Están en la carpeta `respaldos` de la instalación.
+@rutinas|Rutinas automáticas.
+Para hacer uno en el momento, pulsa «Hacer copia ahora» en Resumen. Las copias antiguas no se borran solas: revisa el espacio cada mes.
+### Restaurar un respaldo
+Hazlo solo si se dañaron los datos. Todo lo hecho después de esa copia se pierde.
++ Cierra la ventana negra del servidor.
++ En la carpeta `datos`, mueve a otra carpeta los archivos que empiezan por `talento.db` y la carpeta `archivos`. No los borres.
++ Abre el zip del respaldo y copia su contenido, `talento.db` y `archivos`, dentro de `datos`.
++ Abre «Servidor de Talento Humano», entra y revisa los datos.
+El respaldo no incluye la clave de los PDF ni la conexión de Outlook. Si también se perdieron, escríbelas de nuevo.
+## Auditoría
+**Administración > Auditoría** muestra quién hizo cada cosa y cuándo: ingresos, cambios, prórrogas, cuentas y descargas. Puedes filtrar por usuario o por acción.
+@auditoria|Auditoría.
+Conviene revisar los ingresos fallidos, las cuentas creadas o eliminadas y las prórrogas autorizadas. Si algo no corresponde, genera una clave temporal para esa cuenta: cierra sus sesiones de inmediato.
+## ~Dispositivos
+**Administración > Dispositivos** muestra el código QR para conectar un celular, una tableta o un computador. Los pasos están en el manual de instalación, sección 5. Si alguien pierde un dispositivo, genera una clave temporal para su cuenta.
+## Lista de revisión
+### Cada semana
+[] La ventana del servidor está abierta y la última copia tiene menos de 7 días.
+[] Una copia reciente quedó guardada fuera del servidor.
+[] La rutina de compromisos terminó sin fallos.
+### Cada mes
+[] Las cuentas activas corresponden a personas que siguen en el equipo.
+[] Hay espacio libre en el disco del servidor.
+[] El secreto de Outlook no está por caducar.
+[] Windows está actualizado. Después de reiniciar, comprueba que el servidor se haya abierto.
+### Si pierdes tu clave
+Otro Superadministrador puede generarte una temporal. Si no hay otro, en el servidor abre el menú Inicio > Talento Humano > **Recuperar una clave** y presiona Enter.

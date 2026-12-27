@@ -1,0 +1,119 @@
+## Entrar y salir
++ Abre la dirección que te dieron, por ejemplo `https://SERVIDOR:8080`, o el icono de la aplicación.
++ La primera vez aparece la bienvenida. Pulsa «Continuar».
++ Escribe tu usuario y tu clave, y pulsa el botón para entrar.
+@entrar|Entrada a la aplicación.
+### La primera vez
+La aplicación pide cambiar la clave temporal por una propia de 10 caracteres o más, y registrar tu correo institucional si falta.
+### Lo que conviene saber
+- Después de 5 intentos fallidos hay que esperar 10 minutos.
+- La sesión se cierra tras 60 minutos sin uso, o 10 horas en total.
+- Pulsa «Salir» al terminar. Cierra tu sesión en todos los navegadores.
+- Para cambiar tu clave, pulsa tu nombre, arriba a la derecha.
+- Si la olvidas, pide una temporal al Administrador.
+! Tu clave es personal. Lo que se haga con tu cuenta queda registrado a tu nombre.
+## Moverse por la aplicación
+- **El menú** está a la izquierda. En el celular se abre con el botón de las tres líneas.
+- **El buscador** está arriba. Busca por nombre, documento, contacto o cargo.
+- **Los filtros** de cada lista reducen lo que ves y lo que descargas en Excel.
+@@cel-inicio|Inicio en el celular.&&cel-menu|El menú en el celular.
+### Qué puede hacer cada perfil
+| Tarea | Coordinador | Gerente | Analista |
+| Ver vacantes, candidatos y compromisos en el menú | Sí | No | Sí |
+| Crear y modificar vacantes | Sí | No | No |
+| Crear y modificar candidatos y expedientes | No | No, solo desde un enlace | Sí |
+| Autorizar prórrogas | Sí | No | No |
+| Indicadores e informes gerenciales | Sí | Sí | No |
+| Crear el informe operativo | No | Sí | Sí |
+| Manejar cuentas del equipo | Sí | No | No |
+## Compromisos: las reglas
+Un **compromiso** es un documento de un expediente que está vencido, pendiente o por revisar. Desde que aparece hay **un mes** para resolverlo.
+| Momento | Qué pasa |
+| Faltan 15 días | Primer aviso |
+| Faltan 8 días | Segundo aviso |
+| Día del plazo | Último aviso. Todavía se puede modificar |
+| Día siguiente | Queda bloqueado: no admite cambios, archivos ni datos del Excel |
+Para seguir trabajando un compromiso bloqueado, el Coordinador debe autorizar una prórroga. Los avisos aparecen en Inicio y en Compromisos. También llegan por correo cuando el Superadministrador conecta Outlook.
+@compromisos|Compromisos, con la cuenta regresiva del próximo plazo y los filtros.
+## Coordinador: vacantes
+@coord-inicio|Inicio del Coordinador.
+### Crear una vacante
++ En Inicio o en Vacantes, pulsa «Nueva vacante».
++ Escribe el cargo, las fechas de requisición y apertura, y el motivo. Si es un reemplazo, anota a quién.
++ Pulsa «Guardar vacante».
+@coord-vacante|Una vacante nueva.
+### Cubrirla y registrar un retiro
++ Abre la vacante y usa «Cubrir vacante». Indica quién fue contratado y las fechas.
++ Si la persona se retira, abre la misma vacante y usa «Registrar retiro», con la fecha y la categoría.
+> Los indicadores salen de estas fechas. Una vacante es oportuna si se cubre en 20 días hábiles o menos. La rotación temprana cuenta los retiros a los 60 días o menos del ingreso.
+## =Coordinador: prórrogas y responsables
+### Autorizar una prórroga
++ En **Compromisos**, abre a la persona y luego «Solicitar prórroga».
++ Marca los documentos, escribe la nueva fecha y el motivo.
++ Escribe tu usuario y tu clave de Coordinador, y pulsa «Autorizar prórroga».
+@prorroga|Prórroga de los compromisos de una persona.
+Un Analista puede preparar la solicitud en su pantalla, pero solo tú escribes tu clave. Para ampliar muchos a la vez, filtra la lista de Compromisos y abre «Solicitar prórroga para los … compromisos de esta lista». Revisa bien el filtro y la cantidad antes de autorizar.
+### Asignar un Analista responsable
++ En Compromisos, filtra por servicio, estado o «Sin asignar».
++ Abre «Asignar analista responsable», elige a la persona y confirma.
+Los avisos de cada compromiso le llegan a su Analista responsable y a ti. Si nadie está asignado, les llegan a todos los Analistas.
+### Cuentas del equipo
+Pulsa «Administración», arriba en el menú. Los pasos están en el manual del Administrador.
+## Gerente: indicadores e informes
+@gerente-inicio|Inicio del Gerente.
+**Oportunidad** es cuántas vacantes se cubrieron a tiempo. **Cumplimiento** es cuántas se cubrieron de las solicitadas. **Rotación temprana** es cuántas personas se retiraron en sus primeros 60 días. En «Indicadores» puedes cambiar el año y los meses.
+### Crear un informe gerencial
+También lo hace el Coordinador.
++ Abre **Informes** y elige uno de los ocho tipos.
++ Elige el periodo y, si quieres, un cargo y a quién va dirigido.
++ Agrega tu análisis y tus recomendaciones, si los tienes, y pulsa «Generar informe».
++ Pulsa «Descargar» para obtener el PDF.
+@informes|Solicitar un informe gerencial.
+> El PDF se abre y se imprime sin clave, y no deja copiar su contenido. Cada informe guarda las cifras del día en que se creó.
+## Analista: candidatos
+@candidatos|Lista de candidatos del Analista.
+### Registrar un candidato
++ En **Candidatos**, pulsa «Nuevo candidato».
++ Escribe sus datos, el cargo y la fecha de entrevista.
++ Pulsa «Guardar candidato», o «Guardar y agregar otro» para seguir.
+### Actualizar el proceso
+En la misma lista, elige **Perfilamiento**, **Asistencia** y **Selección**. Se guarda solo. Si hace falta un motivo, aparece al lado.
+- Quien no asiste no continúa en la selección.
+- Al abrir un candidato puedes agregar la hoja de vida, pruebas y otros archivos de hasta 25 MB.
+- Si quedó seleccionado, «Crear expediente» pasa sus datos a Compromisos.
+> Los Analistas consultan las vacantes, pero no las modifican. Los cambios los hace el Coordinador.
+## Analista: expedientes y compromisos
++ En **Compromisos**, usa el filtro de plazo para empezar por lo que vence antes.
++ Abre a la persona. En cada documento, cambia el estado o la fecha: se guarda solo.
++ Para adjuntar el soporte, pulsa «Nota y archivo», elige el archivo y guarda.
+@persona|Expediente de una persona.
+| Estado | Cuándo usarlo |
+| OK | El documento está y es válido. Si vence, escribe la fecha |
+| Pendiente | Falta entregarlo |
+| Vencido | Está, pero ya no es válido |
+| Revisar | Hay una duda por resolver |
+| No aplica | El cargo no lo exige |
+### Avisar por WhatsApp
+Pulsa «Avisar por WhatsApp» en la ficha. Se abre WhatsApp con el mensaje escrito. Revísalo y envíalo tú.
+### Pedir más tiempo
+Abre «Solicitar prórroga», elige los documentos, la fecha y el motivo, y llama al Coordinador para que escriba su usuario y su clave.
+## Importar los Excel
+Los Analistas importan el control de entrevistas y el control documental. El Coordinador importa las requisiciones.
++ Abre **Importar Excel**, elige uno o varios archivos y pulsa «Continuar».
++ Revisa lo nuevo, lo que cambia y los datos dudosos.
++ Confirma para guardar.
+@importar|Importar los Excel.
+- Tus archivos de Excel no se modifican y nada se borra al importar.
+- Puedes importar otra vez el mismo archivo actualizado: solo entra lo que cambió.
+- Si un dato también se editó en la aplicación, se conserva el de la aplicación y se avisa.
+- Los compromisos bloqueados no cambian.
+## ~Informe operativo
+Lo crean los Analistas y el Gerente. Abre **Informes**, escribe un comentario si hace falta y pulsa «Crear informe operativo». Incluye los indicadores del año, las vacantes vigentes, los candidatos del mes y los compromisos.
+## Preguntas frecuentes
+| Pregunta | Respuesta |
+| No puedo cambiar un documento | Su plazo se cumplió. Pide una prórroga al Coordinador. |
+| «Otra persona cambió» este dato | Alguien lo editó mientras lo tenías abierto. Vuelve a abrirlo y revisa. |
+| La página dice que caducó | Repite la acción. Si pide entrar, escribe tu usuario y tu clave. |
+| El navegador dice que no es seguro | No sigas. Falta el certificado en ese dispositivo: pide ayuda al Administrador. |
+| No abre la página | Comprueba que estés en la red de la empresa, o conectado a la VPN, y que la dirección empiece por `https://`. |
+| Subí un archivo por error | Avisa al Gerente: es quien puede retirarlo. |
