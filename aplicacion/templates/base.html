@@ -13,7 +13,7 @@
 <body data-csrf="{{ csrf() }}" class="{{ 'admin' if adm }} {{ '' if g.usuario else 'acceso' }}">
 {% if g.usuario %}
 <aside class="lateral" id="lateral">
-  <a class="marca" href="{{ url_for('inicio') }}"><img src="{{ url_for('static', filename='logo-corto.svg', v=16) }}" alt="HumanXperience"><span>Talento Humano<small>{{ 'Administración' if adm else 'Selección de personal' }}</small></span></a>
+  <a class="marca" href="{{ url_for('inicio') }}"><img src="{{ url_for('static', filename='logo-corto.svg', v=16) }}" alt="Talento Humano"><span>Talento Humano<small>{{ 'Administración' if adm else 'Selección de personal' }}</small></span></a>
   {% if g.usuario.correo and not g.usuario.cambiar_clave %}
   {% if puede('administrar') and not solo_administra() %}<div class="modulos" role="group" aria-label="Módulo"><a href="{{ url_for('inicio') }}" {{ 'aria-current=true' if not adm }}>Selección</a><a href="{{ url_for('administracion') }}" {{ 'aria-current=true' if adm }}>Administración</a></div>{% endif %}
   <nav aria-label="Principal">

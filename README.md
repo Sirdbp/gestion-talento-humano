@@ -43,4 +43,4 @@ Este repositorio no contiene datos reales: los nombres y documentos de las prueb
 
 ## Derechos de autor
 
-Copyright © 2026 Diego Bautista Pulido. Todos los derechos reservados. El código se publica solo para consulta: no se permite usarlo, copiarlo, modificarlo ni distribuirlo sin autorización escrita. El nombre y el logo HumanXperience tampoco se pueden usar. Las librerías de terceros conservan sus propias licencias. El texto completo está en [LICENSE](LICENSE).
+Copyright © 2026 Diego Bautista Pulido. Todos los derechos reservados. El código se publica solo para consulta: no se permite usarlo, copiarlo, modificarlo ni distribuirlo sin autorización escrita. Las librerías de terceros conservan sus propias licencias. El texto completo está en [LICENSE](LICENSE).
